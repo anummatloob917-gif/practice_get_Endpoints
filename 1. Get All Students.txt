@@ -1,0 +1,24 @@
+1. Get All Students
+@app.get("/students")def get_students():    return students
+
+
+2. Search Student by Email
+@app.get("/students/{email}")def get_student(email: str):    for student in students:        if student.email == email:            return student    raise HTTPException(        status_code=404,        detail="Student not found"    )
+
+
+3. Search Student by Name
+@app.get("/students/name/{name}")def get_student_by_name(name: str):    for student in students:        if student.name == name:            return student    raise HTTPException(        status_code=404,        detail="Student not found"    )
+
+
+4. Search Student by Course
+@app.get("/students/course/{course}")def get_course(course: str):    for student in students:        if student.course == course:            return student    raise HTTPException(        status_code=404,        detail="Student course not found"    )
+
+
+5. Search Student by Age
+@app.get("/students/age/{age}")def get_age(age: int):    for student in students:        if student.age == age:            return student    raise HTTPException(        status_code=404,        detail="Student not found"    )
+
+
+6. Search Student by Email (separate URL)
+@app.get("/students/email/{email}")def get_email(email: str):    for student in students:        if student.email == email:            return student    raise HTTPException(        status_code=404,        detail="Student email not found"    )
+
+
